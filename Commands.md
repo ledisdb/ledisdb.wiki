@@ -955,7 +955,7 @@ ledis> LLEN a
 (integer) 0
 ```
 
-### LMCLEAR key
+### LMCLEAR key [key ...]
 Delete multiple keys from list
 
 
