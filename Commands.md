@@ -1627,7 +1627,7 @@ ledis> ZTTL mset
 ```
 
 
-## BITMAP
+## Bitmap
 
 ### BSETBIT key offset value
 
