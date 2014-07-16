@@ -1720,7 +1720,7 @@ bulk: the raw value of key, or nil when key does not exist.
 (refer to `ttl` api for other types)
 
 
-### PERSIST key
+### BPERSIST key
 
 (refer to `persist` api for other types)
 
