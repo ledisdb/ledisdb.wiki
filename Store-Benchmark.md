@@ -25,17 +25,17 @@ MSET (10 keys): 22883.29 requests per second
 ## GoLevelDB
 
 ```
-SET: 32679.74 requests per second
-GET: 32786.88 requests per second
-INCR: 32894.74 requests per second
-LPUSH: 32467.53 requests per second
-LPOP: 29239.77 requests per second
-LPUSH (needed to benchmark LRANGE): 31948.88 requests per second
-LRANGE_100 (first 100 elements): 7855.46 requests per second
-LRANGE_300 (first 300 elements): 3294.89 requests per second
-LRANGE_500 (first 450 elements): 2326.66 requests per second
-LRANGE_600 (first 600 elements): 1775.57 requests per second
-MSET (10 keys): 17730.50 requests per second
+SET: 39840.64 requests per second
+GET: 37453.18 requests per second
+INCR: 34843.21 requests per second
+LPUSH: 37174.72 requests per second
+LPOP: 40160.64 requests per second
+LPUSH (needed to benchmark LRANGE): 40983.61 requests per second
+LRANGE_100 (first 100 elements): 15600.62 requests per second
+LRANGE_300 (first 300 elements): 8382.23 requests per second
+LRANGE_500 (first 450 elements): 6101.28 requests per second
+LRANGE_600 (first 600 elements): 4826.25 requests per second
+MSET (10 keys): 28328.61 requests per second
 ```
 
 ## LMDB
