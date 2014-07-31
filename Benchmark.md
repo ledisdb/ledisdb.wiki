@@ -310,7 +310,7 @@ zrem: 23467.32 requests per second
 
 `LedisDB` is little slower than `Redis` or `SSDB`, some reasons may cause it:
 
-Go is fast, but not faster than c/c++.
-LedisDB uses `cgo` to call leveldb, a big cost.
++ Go is fast, but not faster than c/c++.
++ LedisDB uses `cgo` to call leveldb, a big cost.
 
 However, **LedisDB is still an alternative NoSQL in production for you.**
