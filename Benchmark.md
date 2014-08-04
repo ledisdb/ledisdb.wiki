@@ -34,284 +34,349 @@ write_buffer_size = 64MB
 cache_size        = 500MB
 ````
 
+- boltdb:
+
+```
+nosync = true
+```
+
 
 ## Use Redis-Benchmark tool
+
+### LedisDB with goleveldb 
+
+	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q                                     
+
+
+```goleveldb_redis
+SET: 28868.36 requests per second
+GET: 30156.82 requests per second
+INCR: 28042.62 requests per second
+LPUSH: 25176.23 requests per second
+LPOP: 18288.22 requests per second
+LPUSH (needed to benchmark LRANGE): 23052.10 requests per second
+LRANGE_100 (first 100 elements): 6175.89 requests per second
+LRANGE_300 (first 300 elements): 2640.61 requests per second
+LRANGE_500 (first 450 elements): 1817.45 requests per second
+LRANGE_600 (first 600 elements): 1331.38 requests per second
+MSET (10 keys): 14120.31 requests per second
+```
+
+
+### LedisDB with leveldb
+
+	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q                                     
+
+
+```leveldb_redis
+SET: 27886.22 requests per second
+GET: 21413.28 requests per second
+INCR: 25786.49 requests per second
+LPUSH: 21691.97 requests per second
+LPOP: 20833.33 requests per second
+LPUSH (needed to benchmark LRANGE): 24026.91 requests per second
+LRANGE_100 (first 100 elements): 7936.51 requests per second
+LRANGE_300 (first 300 elements): 2677.95 requests per second
+LRANGE_500 (first 450 elements): 2199.35 requests per second
+LRANGE_600 (first 600 elements): 1629.99 requests per second
+MSET (10 keys): 20080.32 requests per second
+```
+
+
+### LedisDB with rocksdb
+
+	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q  
+
+```rocksdb_redis
+SET: 27654.87 requests per second
+GET: 29550.83 requests per second
+INCR: 28457.60 requests per second
+LPUSH: 26497.09 requests per second
+LPOP: 25087.81 requests per second
+LPUSH (needed to benchmark LRANGE): 27027.03 requests per second
+LRANGE_100 (first 100 elements): 7053.18 requests per second
+LRANGE_300 (first 300 elements): 2935.48 requests per second
+LRANGE_500 (first 450 elements): 2303.40 requests per second
+LRANGE_600 (first 600 elements): 1686.74 requests per second
+MSET (10 keys): 15634.77 requests per second
+```
+
+
+### LedisDB with lmdb
+
+	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q    
+
+```lmdb_redis
+SET: 28818.44 requests per second
+GET: 24497.80 requests per second
+INCR: 20938.02 requests per second
+LPUSH: 22026.43 requests per second
+LPOP: 23419.20 requests per second
+LPUSH (needed to benchmark LRANGE): 25575.45 requests per second
+LRANGE_100 (first 100 elements): 8325.01 requests per second
+LRANGE_300 (first 300 elements): 3686.23 requests per second
+LRANGE_500 (first 450 elements): 2617.94 requests per second
+LRANGE_600 (first 600 elements): 1889.29 requests per second
+MSET (10 keys): 20885.55 requests per second
+```
+
+### LedisDB with boltdb
+
+	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q    
+
+
+```boltdb_redis
+SET: 2609.60 requests per second
+GET: 25290.85 requests per second
+INCR: 2549.46 requests per second
+LPUSH: 1624.11 requests per second
+LPOP: 1239.56 requests per second
+LPUSH (needed to benchmark LRANGE): 1257.67 requests per second
+LRANGE_100 (first 100 elements): 9889.24 requests per second
+LRANGE_300 (first 300 elements): 4054.82 requests per second
+LRANGE_500 (first 450 elements): 2812.31 requests per second
+LRANGE_600 (first 600 elements): 2106.59 requests per second
+MSET (10 keys): 1777.15 requests per second
+```
+
+
 
 ### Redis 2.8
 
 	$ redis-benchmark -p  6379   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q  
 
+```redis_redis
+SET: 28785.26 requests per second
+GET: 30211.48 requests per second
+INCR: 31826.86 requests per second
+LPUSH: 32010.24 requests per second
+LPOP: 30978.94 requests per second
+LPUSH (needed to benchmark LRANGE): 30506.40 requests per second
+LRANGE_100 (first 100 elements): 13793.10 requests per second
+LRANGE_300 (first 300 elements): 6505.33 requests per second
+LRANGE_500 (first 450 elements): 4856.25 requests per second
+LRANGE_600 (first 600 elements): 3964.79 requests per second
+MSET (10 keys): 26852.85 requests per second
 ```
-SET: 35790.98 requests per second
-GET: 38080.73 requests per second
-INCR: 37341.30 requests per second
-LPUSH: 30469.22 requests per second
-LPOP: 30138.64 requests per second
-LPUSH (needed to benchmark LRANGE): 33852.40 requests per second
-LRANGE_100 (first 100 elements): 13123.36 requests per second
-LRANGE_300 (first 300 elements): 6421.78 requests per second
-LRANGE_500 (first 450 elements): 5177.06 requests per second
-LRANGE_600 (first 600 elements): 4052.52 requests per second
-MSET (10 keys): 25680.53 requests per second
-```
+
 
 ### SSDB latest stable
 
-	$ redis-benchmark -p 8888   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q                                     
+	$ redis-benchmark -p 8888   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q       
 
-```
-SET: 28490.03 requests per second
-GET: 28264.55 requests per second
-INCR: 27639.58 requests per second
-LPUSH: 29342.72 requests per second
-LPOP: 27624.31 requests per second
-LPUSH (needed to benchmark LRANGE): 28851.70 requests per second
-LRANGE_100 (first 100 elements): 935.94 requests per second
-LRANGE_300 (first 300 elements): 356.72 requests per second
-LRANGE_500 (first 450 elements): 244.56 requests per second
-LRANGE_600 (first 600 elements): 181.29 requests per second
-MSET (10 keys): 20449.90 requests per second
+
+```ssdb_redis
+SET: 29832.94 requests per second
+GET: 28137.31 requests per second
+INCR: 28851.70 requests per second
+LPUSH: 29103.61 requests per second
+LPOP: 27901.79 requests per second
+LPUSH (needed to benchmark LRANGE): 29638.41 requests per second
+LRANGE_100 (first 100 elements): 979.76 requests per second
+LRANGE_300 (first 300 elements): 355.19 requests per second
+LRANGE_500 (first 450 elements): 231.87 requests per second
+LRANGE_600 (first 600 elements): 179.98 requests per second
+MSET (10 keys): 21729.68 requests per second
 ```
 
+
+
+## Use Ledis-Benchmark tool
 
 ### LedisDB with goleveldb 
 
-	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q                                     
+	$ ledis-benchmark -n 3000 -port=6380
 
-```
-SET: 27307.48 requests per second
-GET: 29797.38 requests per second
-INCR: 26867.28 requests per second
-LPUSH: 22441.65 requests per second
-LPOP: 23212.63 requests per second
-LPUSH (needed to benchmark LRANGE): 24618.42 requests per second
-LRANGE_100 (first 100 elements): 6460.78 requests per second
-LRANGE_300 (first 300 elements): 2608.24 requests per second
-LRANGE_500 (first 450 elements): 1881.54 requests per second
-LRANGE_600 (first 600 elements): 1318.25 requests per second
-MSET (10 keys): 14351.32 requests per second
+```goleveldb_ledis
+set: 24143.09 requests per second
+incr: 25924.69 requests per second
+get: 28356.55 requests per second
+rpush: 24129.88 requests per second
+lrange: 18876.66 requests per second
+lrange: 8523.78 requests per second
+lrange: 4821.31 requests per second
+lpop: 22452.35 requests per second
+hset: 25732.27 requests per second
+hget: 25563.63 requests per second
+hincrby: 23457.92 requests per second
+hdel: 21250.97 requests per second
+zadd: 19222.70 requests per second
+zincrby: 21545.64 requests per second
+zrange: 666.01 requests per second
+zrangebyscore: 628.49 requests per second
+zrevrange: 63.09 requests per second
+zrevrangebyscore: 22.90 requests per second
+zrem: 23324.34 requests per second
 ```
 
 ### LedisDB with leveldb
 
-	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q                                     
+	$ ledis-benchmark -n 3000 -port=6380        
 
+```leveldb_ledis
+set: 25670.67 requests per second
+incr: 26972.25 requests per second
+get: 20356.61 requests per second
+rpush: 26212.65 requests per second
+lrange: 16392.43 requests per second
+lrange: 8398.24 requests per second
+lrange: 5059.10 requests per second
+lpop: 24098.06 requests per second
+hset: 26435.01 requests per second
+hget: 19914.47 requests per second
+hincrby: 24545.21 requests per second
+hdel: 22800.48 requests per second
+zadd: 20124.14 requests per second
+zincrby: 20933.10 requests per second
+zrange: 3356.76 requests per second
+zrangebyscore: 3083.32 requests per second
+zrevrange: 121.32 requests per second
+zrevrangebyscore: 45.43 requests per second
+zrem: 21198.36 requests per second
 ```
-SET: 27442.37 requests per second
-GET: 22094.56 requests per second
-INCR: 18982.54 requests per second
-LPUSH: 22624.43 requests per second
-LPOP: 20807.32 requests per second
-LPUSH (needed to benchmark LRANGE): 25601.64 requests per second
-LRANGE_100 (first 100 elements): 7850.53 requests per second
-LRANGE_300 (first 300 elements): 3296.20 requests per second
-LRANGE_500 (first 450 elements): 2390.86 requests per second
-LRANGE_600 (first 600 elements): 1849.25 requests per second
-MSET (10 keys): 19936.21 requests per second
-```
-
 
 ### LedisDB with rocksdb
 
-	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q                                     
+	$ ledis-benchmark -n 3000 -port=6380  
 
+```rocksdb_ledis
+set: 25445.18 requests per second
+incr: 27024.74 requests per second
+get: 27854.57 requests per second
+rpush: 25997.50 requests per second
+lrange: 18839.88 requests per second
+lrange: 8659.91 requests per second
+lrange: 5167.70 requests per second
+lpop: 23216.47 requests per second
+hset: 26075.90 requests per second
+hget: 28183.21 requests per second
+hincrby: 24291.93 requests per second
+hdel: 21984.06 requests per second
+zadd: 20445.58 requests per second
+zincrby: 22799.16 requests per second
+zrange: 5769.69 requests per second
+zrangebyscore: 5652.89 requests per second
+zrevrange: 133.57 requests per second
+zrevrangebyscore: 113.01 requests per second
+zrem: 21606.00 requests per second
 ```
-SET: 26638.25 requests per second
-GET: 30102.35 requests per second
-INCR: 25113.01 requests per second
-LPUSH: 19833.40 requests per second
-LPOP: 20424.84 requests per second
-LPUSH (needed to benchmark LRANGE): 21294.72 requests per second
-LRANGE_100 (first 100 elements): 7336.76 requests per second
-LRANGE_300 (first 300 elements): 2961.73 requests per second
-LRANGE_500 (first 450 elements): 2227.87 requests per second
-LRANGE_600 (first 600 elements): 1767.60 requests per second
-MSET (10 keys): 19455.25 requests per second
-```
+
 
 ### LedisDB with lmdb
 
-	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q                                     
+	$ ledis-benchmark -n 3000 -port=6380                                                                           
 
+
+```lmdb_ledis
+set: 25949.01 requests per second
+incr: 26993.77 requests per second
+get: 27270.71 requests per second
+rpush: 26403.66 requests per second
+lrange: 17132.23 requests per second
+lrange: 8690.68 requests per second
+lrange: 5070.16 requests per second
+lpop: 23844.47 requests per second
+hset: 26296.16 requests per second
+hget: 26484.43 requests per second
+hincrby: 24700.65 requests per second
+hdel: 24708.48 requests per second
+zadd: 23173.40 requests per second
+zincrby: 25020.85 requests per second
+zrange: 24993.24 requests per second
+zrangebyscore: 24063.70 requests per second
+zrevrange: 26075.47 requests per second
+zrevrangebyscore: 23769.81 requests per second
+zrem: 25144.48 requests per second
 ```
-SET: 26852.85 requests per second
-GET: 29761.91 requests per second
-INCR: 27027.03 requests per second
-LPUSH: 26096.03 requests per second
-LPOP: 24084.78 requests per second
-LPUSH (needed to benchmark LRANGE): 24875.62 requests per second
-LRANGE_100 (first 100 elements): 7399.73 requests per second
-LRANGE_300 (first 300 elements): 3150.60 requests per second
-LRANGE_500 (first 450 elements): 2514.84 requests per second
-LRANGE_600 (first 600 elements): 1892.22 requests per second
-MSET (10 keys): 20764.12 requests per second
+
+### LedisDB with boltdb
+
+	$ ledis-benchmark -n 3000 -port=6380                                                                           
+
+
+```boltdb_ledis
+set: 2627.21 requests per second
+incr: 2565.72 requests per second
+get: 27659.74 requests per second
+rpush: 2067.23 requests per second
+lrange: 19280.82 requests per second
+lrange: 8702.46 requests per second
+lrange: 4980.21 requests per second
+lpop: 1621.86 requests per second
+hset: 2441.69 requests per second
+hget: 27605.53 requests per second
+hincrby: 2350.96 requests per second
+hdel: 2419.91 requests per second
+zadd: 2329.33 requests per second
+zincrby: 2367.86 requests per second
+zrange: 27318.40 requests per second
+zrangebyscore: 25946.14 requests per second
+zrevrange: 26707.56 requests per second
+zrevrangebyscore: 26017.10 requests per second
+zrem: 2393.94 requests per second
 ```
-
-
-## Use Ledis-Benchmark tool
 
 ### Redis 2.8
 
 	$ ledis-benchmark -n 3000 -port=6379                                                                  
 
+
+```redis_ledis
+set: 29373.47 requests per second
+incr: 29878.24 requests per second
+get: 29056.13 requests per second
+rpush: 28837.36 requests per second
+lrange: 27694.51 requests per second
+lrange: 19949.59 requests per second
+lrange: 14082.76 requests per second
+lpop: 29694.82 requests per second
+hset: 29456.31 requests per second
+hget: 31020.73 requests per second
+hincrby: 29660.13 requests per second
+hdel: 29504.82 requests per second
+zadd: 29840.35 requests per second
+zincrby: 27501.18 requests per second
+zrange: 31620.11 requests per second
+zrangebyscore: 23824.60 requests per second
+zrevrange: 30413.00 requests per second
+zrevrangebyscore: 28600.65 requests per second
+zrem: 32168.58 requests per second
 ```
-set: 27012.73 requests per second
-incr: 34305.81 requests per second
-get: 31517.71 requests per second
-rpush: 30526.88 requests per second
-lrange: 29262.62 requests per second
-lrange: 19338.99 requests per second
-lrange: 11744.58 requests per second
-lpop: 31329.47 requests per second
-hset: 28329.03 requests per second
-hget: 27937.09 requests per second
-hincrby: 30105.63 requests per second
-hdel: 28547.79 requests per second
-zadd: 29335.08 requests per second
-zincrby: 27166.90 requests per second
-zrange: 31169.20 requests per second
-zrangebyscore: 24487.11 requests per second
-zrevrange: 28239.99 requests per second
-zrevrangebyscore: 28556.51 requests per second
-zrem: 30771.39 requests per second
-```
+
 
 ### SSDB latest stable
 
-	$ ledis-benchmark -n 3000 -port=8888                                                                  
+	$ ledis-benchmark -n 3000 -port=8888  
 
-```
-set: 23921.63 requests per second
-incr: 23618.85 requests per second
-get: 24696.15 requests per second
-rpush: 25596.02 requests per second
-lrange: 7171.08 requests per second
-lrange: 1762.47 requests per second
-lrange: 1002.22 requests per second
-lpop: 25992.80 requests per second
-hset: 26805.23 requests per second
-hget: 23396.95 requests per second
-hincrby: 25858.99 requests per second
-hdel: 25756.50 requests per second
-zadd: 26697.49 requests per second
-zincrby: 20424.08 requests per second
-zrange: 6129.14 requests per second
-zrangebyscore: 5979.09 requests per second
-zrevrange: 256.82 requests per second
-zrevrangebyscore: 229.75 requests per second
-zrem: 25855.00 requests per second
-```
-
-### LedisDB with goleveldb 
-
-	$ ledis-benchmark -n 3000 -port=6380                                                                                
-
-```
-set: 25429.22 requests per second
-incr: 24246.74 requests per second
-get: 27537.03 requests per second
-rpush: 23023.43 requests per second
-lrange: 17994.29 requests per second
-lrange: 8379.71 requests per second
-lrange: 4911.44 requests per second
-lpop: 22619.82 requests per second
-hset: 24508.36 requests per second
-hget: 25552.39 requests per second
-hincrby: 22600.28 requests per second
-hdel: 21110.74 requests per second
-zadd: 18951.49 requests per second
-zincrby: 21061.80 requests per second
-zrange: 671.16 requests per second
-zrangebyscore: 632.90 requests per second
-zrevrange: 59.08 requests per second
-zrevrangebyscore: 20.38 requests per second
-zrem: 22026.00 requests per second
+```ssdb_ledis
+set: 25641.61 requests per second
+incr: 26682.50 requests per second
+get: 24433.75 requests per second
+rpush: 26884.05 requests per second
+lrange: 7007.23 requests per second
+lrange: 2009.80 requests per second
+lrange: 984.30 requests per second
+lpop: 25404.18 requests per second
+hset: 26525.97 requests per second
+hget: 23762.91 requests per second
+hincrby: 26346.00 requests per second
+hdel: 25853.36 requests per second
+zadd: 27018.46 requests per second
+zincrby: 21097.96 requests per second
+zrange: 6128.86 requests per second
+zrangebyscore: 6189.67 requests per second
+zrevrange: 260.11 requests per second
+zrevrangebyscore: 239.80 requests per second
+zrem: 25401.04 requests per second
 ```
 
-### LedisDB with leveldb
 
-	$ ledis-benchmark -n 3000 -port=6380                                                                                
+## Conclusions
 
-```
-set: 24077.37 requests per second
-incr: 24395.03 requests per second
-get: 21779.10 requests per second
-rpush: 22922.70 requests per second
-lrange: 17567.00 requests per second
-lrange: 8601.56 requests per second
-lrange: 5115.64 requests per second
-lpop: 22971.71 requests per second
-hset: 24242.79 requests per second
-hget: 26686.95 requests per second
-hincrby: 22310.29 requests per second
-hdel: 22090.89 requests per second
-zadd: 21119.30 requests per second
-zincrby: 21736.81 requests per second
-zrange: 3222.83 requests per second
-zrangebyscore: 3180.91 requests per second
-zrevrange: 118.70 requests per second
-zrevrangebyscore: 44.19 requests per second
-zrem: 21997.11 requests per second
-```
-
-### LedisDB with rocksdb
-
-	$ ledis-benchmark -n 3000 -port=6380                                                                                
-
-```
-set: 25269.10 requests per second
-incr: 24289.25 requests per second
-get: 27176.58 requests per second
-rpush: 23541.83 requests per second
-lrange: 18287.84 requests per second
-lrange: 8381.75 requests per second
-lrange: 5082.11 requests per second
-lpop: 21977.15 requests per second
-hset: 24360.25 requests per second
-hget: 28050.94 requests per second
-hincrby: 23032.09 requests per second
-hdel: 21171.07 requests per second
-zadd: 19556.10 requests per second
-zincrby: 21915.17 requests per second
-zrange: 5386.90 requests per second
-zrangebyscore: 5199.97 requests per second
-zrevrange: 127.89 requests per second
-zrevrangebyscore: 115.12 requests per second
-zrem: 21335.86 requests per second
-```
-
-### LedisDB with lmdb
-
-	$ ledis-benchmark -n 3000 -port=6380                                                                                
-
-```
-set: 23987.90 requests per second
-incr: 24791.43 requests per second
-get: 25447.90 requests per second
-rpush: 23869.03 requests per second
-lrange: 17630.86 requests per second
-lrange: 8507.26 requests per second
-lrange: 5115.74 requests per second
-lpop: 22000.95 requests per second
-hset: 23354.64 requests per second
-hget: 27072.38 requests per second
-hincrby: 24027.73 requests per second
-hdel: 23240.89 requests per second
-zadd: 21555.89 requests per second
-zincrby: 23618.73 requests per second
-zrange: 25097.35 requests per second
-zrangebyscore: 25103.04 requests per second
-zrevrange: 24617.92 requests per second
-zrevrangebyscore: 23822.57 requests per second
-zrem: 23467.32 requests per second
-```
-
-## Conclusion
-
-1) `LedisDB` is little slower than `Redis` or `SSDB`, some reasons may cause it:
+1) `LedisDB` backed by `leveldb` and `rocksdb` is little slower than `Redis` or `SSDB`, some reasons may cause it:
 
   + Go is fast, but not faster than c/c++.
-  + LedisDB uses `cgo` to call leveldb, a big cost.
+  + LedisDB backed by these storage engines uses `cgo` to call leveldb, a big cost.
 
 2)  **Rocksdb** is not faster than what we expect, maybe the reason of not appropriate configuration.
     Even of the developers of Rocksdb  admitted that [they don't fully understand the effect of each  configuration change.](https://github.com/facebook/rocksdb/wiki/RocksDB-Tuning-Guide#final-thoughts)
