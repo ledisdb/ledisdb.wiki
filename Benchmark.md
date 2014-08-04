@@ -308,9 +308,15 @@ zrem: 23467.32 requests per second
 
 ## Conclusion
 
-`LedisDB` is little slower than `Redis` or `SSDB`, some reasons may cause it:
+1) `LedisDB` is little slower than `Redis` or `SSDB`, some reasons may cause it:
 
-+ Go is fast, but not faster than c/c++.
-+ LedisDB uses `cgo` to call leveldb, a big cost.
+  + Go is fast, but not faster than c/c++.
+  + LedisDB uses `cgo` to call leveldb, a big cost.
+
+2)  **Rocksdb** is not faster than what we expect, maybe the reason of not appropriate configuration.
+    Even of the developers of Rocksdb  admitted that [they don't fully understand the effect of each  configuration change.](https://github.com/facebook/rocksdb/wiki/RocksDB-Tuning-Guide#final-thoughts)
+
+3)  Generally, among the storage engines supported by ledisdb, **lmdb** performs better than the other threes, espeically zrange* operations.
+
 
 However, **LedisDB is still an alternative NoSQL in production for you.**
