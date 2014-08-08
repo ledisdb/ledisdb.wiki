@@ -379,9 +379,9 @@ zrem: 25401.04 requests per second
   + LedisDB backed by these storage engines uses `cgo` to call leveldb, a big cost.
 
 2)  **Rocksdb** is not faster than what we expect, maybe the reason of not appropriate configuration.
-    Even of the developers of Rocksdb  admitted that [they don't fully understand the effect of each  configuration change.](https://github.com/facebook/rocksdb/wiki/RocksDB-Tuning-Guide#final-thoughts)
+    Even of the developers of RocksDB  admitted that [they don't fully understand the effect of each  configuration change.](https://github.com/facebook/rocksdb/wiki/RocksDB-Tuning-Guide#final-thoughts)
 
-3)  Generally, among the storage engines supported by ledisdb, **lmdb** performs better than the other threes, espeically zrange* operations.
+3)  Generally, among the storage engines supported by LedisDB, **lmdb** performs better than others, espeically ```zrange*``` operations.
 
 
 However, **LedisDB is still an alternative NoSQL in production for you.**
