@@ -101,6 +101,25 @@ LRANGE_600 (first 600 elements): 1686.74 requests per second
 MSET (10 keys): 15634.77 requests per second
 ```
 
+### LedisDB with hyperleveldb
+
+	$ redis-benchmark -p  6380   -n 50000 -t set,incr,get,lpush,lpop,lrange,mset -q  
+
+
+```hyperleveldb_redis
+SET: 29137.53 requests per second
+GET: 25278.06 requests per second
+INCR: 26567.48 requests per second
+LPUSH: 29515.94 requests per second
+LPOP: 27639.58 requests per second
+LPUSH (needed to benchmark LRANGE): 28835.06 requests per second
+LRANGE_100 (first 100 elements): 8227.74 requests per second
+LRANGE_300 (first 300 elements): 3317.63 requests per second
+LRANGE_500 (first 450 elements): 2070.91 requests per second
+LRANGE_600 (first 600 elements): 1620.75 requests per second
+MSET (10 keys): 18677.62 requests per second
+
+```
 
 ### LedisDB with lmdb
 
@@ -261,6 +280,31 @@ zrevrangebyscore: 113.01 requests per second
 zrem: 21606.00 requests per second
 ```
 
+### LedisDB with hyperleveldb
+
+	$ ledis-benchmark -n 3000 -port=6380      
+
+```hyperleveldb_ledis
+set: 26897.13 requests per second
+incr: 26133.26 requests per second
+get: 21651.17 requests per second
+rpush: 25595.54 requests per second
+lrange: 17009.30 requests per second
+lrange: 7037.65 requests per second
+lrange: 4762.64 requests per second
+lpop: 21583.59 requests per second
+hset: 25608.47 requests per second
+hget: 23319.35 requests per second
+hincrby: 23062.92 requests per second
+hdel: 21364.14 requests per second
+zadd: 19372.19 requests per second
+zincrby: 25227.29 requests per second
+zrange: 3040.68 requests per second
+zrangebyscore: 2966.46 requests per second
+zrevrange: 109.29 requests per second
+zrevrangebyscore: 42.23 requests per second
+zrem: 20411.20 requests per second
+```
 
 ### LedisDB with lmdb
 
@@ -383,5 +427,6 @@ zrem: 25401.04 requests per second
 
 3)  Generally, among the storage engines supported by LedisDB, **lmdb** performs better than others, espeically ```zrange*``` operations.
 
+4)  `LedisDB` backed by `HyperLevelDB` performs better than by 'leveldb' and 'rocksdb'.
 
 However, **LedisDB is still an alternative NoSQL in production for you.**
