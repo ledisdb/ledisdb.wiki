@@ -81,6 +81,9 @@ Table of Contents
 	- [ZPERSIST key](#zpersist-key)
 	- [ZUNIONSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
 ](#zunionstore-destination-numkeys-key-key--weights-weight-weight--aggregate-summinmax)
+	- [ZINTERSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
+](#zinterstore-destination-numkeys-key-key--weights-weight-weight--aggregate-summinmax)
+
 - [Bitmap](#bitmap)
 
 	- [BGET key](#bget-key)
