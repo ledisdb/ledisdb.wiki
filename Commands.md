@@ -97,9 +97,9 @@ Table of Contents
 	- [ZEXPIREAT key timestamp](#zexpireat-key-timestamp)
 	- [ZTTL key](#zttl-key)
 	- [ZPERSIST key](#zpersist-key)
-    - [ZUNIONSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
+	- [ZUNIONSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
 ](#zunionstore-destination-numkeys-key-key--weights-weight-weight--aggregate-summinmax)
-    - [ZINTERSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
+	- [ZINTERSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
 ](#zinterstore-destination-numkeys-key-key--weights-weight-weight--aggregate-summinmax)
 - [Bitmap](#bitmap)
 	- [BGET key](#bget-key)
@@ -121,6 +121,10 @@ Table of Contents
 	- [ECHO message](#echo-message)
 	- [SELECT index](#select-index)
 
+- [Transaction](#transaction)
+	- [BEGIN](#begin)
+	- [ROLLBACK](#rollback)
+	- [COMMIT](#commit)
 
 ## KV 
 
@@ -2388,6 +2392,68 @@ ledis> SELECT 15
 OK
 ledis> SELECT 16
 ERR invalid db index 16
+```
+
+## Transaction
+
+### BEGIN
+
+Marks the start of a transaction block. Subsequent commands will be in a transaction context util using COMMIT.
+
+**Return value**
+
+Returns `OK` if the backend store engine in use supports transaction, otherwise, returns `Err`. 
+
+**Examples**
+```
+ledis> BEGIN
+OK
+ledis> SET HELLO WORLD
+OK
+ledis> COMMIT
+OK
+```
+
+### ROLLBACK
+
+Discards all the changes of previously commands in a transaction and restores the connection state to normal.
+
+**Return value**
+Returns `OK` if in a transaction context, otherwise, `Err`
+
+**Examples**
+```
+ledis> BEGIN
+OK
+ledis> SET HELLO WORLD
+OK
+ledis> GET HELLO
+"WORLD"
+ledis> ROLLBACK
+OK
+ledis> GET HELLO
+(nil)
+```
+
+### COMMIT
+
+Persists the changes of all the commands in a transaction and restores the connection state to normal.
+
+**Return value**
+Returns `OK` if in a transaction context, otherwise, `Err`
+
+**Examples**
+```
+ledis> BEGIN
+OK
+ledis> SET HELLO WORLD
+OK
+ledis> GET HELLO
+"WORLD"
+ledis> COMMIT
+OK
+ledis> GET HELLO
+"WORLD"
 ```
 
 Thanks [doctoc](http://doctoc.herokuapp.com/)
