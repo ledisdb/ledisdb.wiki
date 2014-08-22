@@ -2418,6 +2418,7 @@ OK
 Discards all the changes of previously commands in a transaction and restores the connection state to normal.
 
 **Return value**
+
 Returns `OK` if in a transaction context, otherwise, `Err`
 
 **Examples**
@@ -2439,6 +2440,7 @@ ledis> GET HELLO
 Persists the changes of all the commands in a transaction and restores the connection state to normal.
 
 **Return value**
+
 Returns `OK` if in a transaction context, otherwise, `Err`
 
 **Examples**
