@@ -1,6 +1,6 @@
 ## Summary
 
-ledisdb use redis protocol called RESP (REdis Serialization Protocol), [here](http://redis.io/topics/protocol).
+ledisdb use redis protocol called RESP(REdis Serialization Protocol), [here](http://redis.io/topics/protocol).
 
 ledisdb all commands return RESP format and it will use `int64` instead of  `RESP integer`, `string` instead of `RESP simple string`, `bulk string` instead of `RESP bulk string`, and `array` instead of `RESP arrays` below.
 
@@ -76,6 +76,7 @@ Table of Contents
 	- [SEXPIREAT key timestamp](#sexpireat-key-timestamp)
 	- [STTL key](#sttl-key)
 	- [SPERSIST key](#spersist-key)
+
 - [ZSet](#zset)
 	- [ZADD key score member [score member ...]](#zadd-key-score-member-score-member-)
 	- [ZCARD key](#zcard-key)
@@ -97,11 +98,13 @@ Table of Contents
 	- [ZEXPIREAT key timestamp](#zexpireat-key-timestamp)
 	- [ZTTL key](#zttl-key)
 	- [ZPERSIST key](#zpersist-key)
-	- [ZUNIONSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
+    - [ZUNIONSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
 ](#zunionstore-destination-numkeys-key-key--weights-weight-weight--aggregate-summinmax)
-	- [ZINTERSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
+    - [ZINTERSTORE destination numkeys key [key ...] [WEIGHTS weight [weight ...]] [AGGREGATE SUM|MIN|MAX]
 ](#zinterstore-destination-numkeys-key-key--weights-weight-weight--aggregate-summinmax)
+
 - [Bitmap](#bitmap)
+
 	- [BGET key](#bget-key)
 	- [BGETBIT key offset](#bgetbit-key-offset)
 	- [BSETBIT key offset value](#bsetbit-key-offset-value)
@@ -112,6 +115,7 @@ Table of Contents
 	- [BEXPIREAT key timestamp](#bexpireat-key-timestamp)
 	- [BTTL key](#bttl-key)
 	- [BPERSIST key](#bpersist-key)
+
 - [Replication](#replication)
 	- [SLAVEOF host port](#slaveof-host-port)
 	- [FULLSYNC](#fullsync)
@@ -124,6 +128,7 @@ Table of Contents
 	- [BEGIN](#begin)
 	- [ROLLBACK](#rollback)
 	- [COMMIT](#commit)
+
 
 ## KV 
 
@@ -2397,7 +2402,9 @@ ERR invalid db index 16
 
 ### BEGIN
 
-Marks the start of a transaction block. Subsequent commands will be in a transaction context util using COMMIT.
+Marks the start of a transaction block. Subsequent commands will be in a transaction context util using COMMIT or ROLLBACK.
+
+You must known that `BEGIN` will block any other write operators before you `COMMIT` or `ROLLBACK`. Don't use long-time transaction.
 
 **Return value**
 
@@ -2418,7 +2425,6 @@ OK
 Discards all the changes of previously commands in a transaction and restores the connection state to normal.
 
 **Return value**
-
 Returns `OK` if in a transaction context, otherwise, `Err`
 
 **Examples**
@@ -2440,7 +2446,6 @@ ledis> GET HELLO
 Persists the changes of all the commands in a transaction and restores the connection state to normal.
 
 **Return value**
-
 Returns `OK` if in a transaction context, otherwise, `Err`
 
 **Examples**
