@@ -120,7 +120,6 @@ Table of Contents
 	- [PING](#ping)
 	- [ECHO message](#echo-message)
 	- [SELECT index](#select-index)
-
 - [Transaction](#transaction)
 	- [BEGIN](#begin)
 	- [ROLLBACK](#rollback)
