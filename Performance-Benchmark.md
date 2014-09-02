@@ -1,4 +1,3 @@
-
 These benchmark measures LedisDB performance using leveldb and rocksdb as storage engine respectively.
 
 
@@ -94,7 +93,7 @@ Line chart of requests of   LedisDB-leveldb and LedisDB-rocksdb (every 10million
 ![](http://i.imgur.com/wHyT1pG.jpg)
 
 
-CPU USAGE：
+CPU Usage：
 
 + LedisDB-leveldb
 
@@ -105,7 +104,7 @@ CPU USAGE：
 ![LedisDB-rocksdb](http://i.imgur.com/rlaSVAH.jpg)
 
 
-MEMORY USAGE：
+MEMORY Usage：
 
 + LedisDB-leveldb
 
