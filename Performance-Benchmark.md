@@ -19,7 +19,6 @@ System configuration:
 Configuration of both  Leveldb and  Rocksdb   inside LedisDB:
 
 ```
-
 [leveldb]
 compression = false
 block_size = 32768
