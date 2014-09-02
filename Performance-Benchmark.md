@@ -62,15 +62,15 @@ What we care about:
 + KV 
 
 ```
-LedisDB-leveldb:   4177s
-LedisDB-rocksdb: 5706s
+LedisDB-leveldb:   4,177s
+LedisDB-rocksdb: 5,706s
 ```
 
 + ZSet:
 
 ```
-LedisDB-leveldb: 11679s
-LedisDB-rocksdb: 12587
+LedisDB-leveldb: 11,679s
+LedisDB-rocksdb: 12,587s
 ```
 
 
@@ -188,8 +188,8 @@ I/O:
 
 
 ```
-LedisDB-leveldb:  7, 378s, average 13, 550 member/sec
-LedisDB-rocksdb:  7, 683, average 13, 015 member/sec
+LedisDB-leveldb:  7,378s, average 13,550 member/sec
+LedisDB-rocksdb:  7,683, average 13,015 member/sec
 ```
 
 
