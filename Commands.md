@@ -133,7 +133,12 @@ Table of Contents
 	- [BEGIN](#begin)
 	- [ROLLBACK](#rollback)
 	- [COMMIT](#commit)
-
+- [Script](#script)
+	- [EVAL script numkeys key [key ...] arg [arg ...]](#eval-script-numkeys-key-key-arg-arg)
+	- [EVALSHA sha1 numkeys key [key ...] arg [arg ...]](#eval-sha1-numkeys-key-key-arg-arg)
+	- [SCRIPT LOAD script](#script-load-script)
+	- [SCRIPT EXISTS script [script ...]](#script-exists-script-script)
+	- [SCRIPT FLUSH](#script-flush)
 
 ## KV 
 
@@ -2561,5 +2566,22 @@ OK
 ledis> GET HELLO
 "WORLD"
 ```
+
+## Script
+
+LedisDB's script is refer to Redis, you can see more [http://redis.io/commands/eval](http://redis.io/commands/eval)
+
+You must notice that executing lua will block any other write operations.
+
+### EVAL script numkeys key [key ...] arg [arg ...]
+
+### EVALSHA sha1 numkeys key [key ...] arg [arg ...]
+
+### SCRIPT LOAD script
+
+### SCRIPT EXISTS script [script ...]
+
+### SCRIPT FLUSH
+
 
 Thanks [doctoc](http://doctoc.herokuapp.com/)
