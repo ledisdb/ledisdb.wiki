@@ -135,7 +135,7 @@ Table of Contents
 	- [COMMIT](#commit)
 - [Script](#script)
 	- [EVAL script numkeys key [key ...] arg [arg ...]](#eval-script-numkeys-key-key-arg-arg-)
-	- [EVALSHA sha1 numkeys key [key ...] arg [arg ...]](#eval-sha1-numkeys-key-key-arg-arg-)
+	- [EVALSHA sha1 numkeys key [key ...] arg [arg ...]](#evalsha-sha1-numkeys-key-key-arg-arg-)
 	- [SCRIPT LOAD script](#script-load-script)
 	- [SCRIPT EXISTS script [script ...]](#script-exists-script-script-)
 	- [SCRIPT FLUSH](#script-flush)
