@@ -70,7 +70,7 @@ Table of Contents
 	- [SINTERSTORE destination key [key ...]](#sinterstore-destination-key-key-)
 	- [SISMEMBER key member](#sismember-key-member)
 	- [SMEMBERS key](#smembers-key)
-	- [SREM key member [member]](#srem-key-member-member-)
+	- [SREM key member [member ...]](#srem-key-member-member-)
 	- [SUNION key [key ...]](#sunion-key-key-)
 	- [SUNIONSTORE destination key [key ...]](#sunionstore-destination-key-key-)
 	- [SCLEAR key](#sclear-key)
@@ -134,10 +134,10 @@ Table of Contents
 	- [ROLLBACK](#rollback)
 	- [COMMIT](#commit)
 - [Script](#script)
-	- [EVAL script numkeys key [key ...] arg [arg ...]](#eval-script-numkeys-key-key-arg-arg)
-	- [EVALSHA sha1 numkeys key [key ...] arg [arg ...]](#eval-sha1-numkeys-key-key-arg-arg)
+	- [EVAL script numkeys key [key ...] arg [arg ...]](#eval-script-numkeys-key-key-arg-arg-)
+	- [EVALSHA sha1 numkeys key [key ...] arg [arg ...]](#eval-sha1-numkeys-key-key-arg-arg-)
 	- [SCRIPT LOAD script](#script-load-script)
-	- [SCRIPT EXISTS script [script ...]](#script-exists-script-script)
+	- [SCRIPT EXISTS script [script ...]](#script-exists-script-script-)
 	- [SCRIPT FLUSH](#script-flush)
 
 ## KV 
