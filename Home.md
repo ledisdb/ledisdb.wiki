@@ -5,3 +5,4 @@ Welcome to the LedisDB wiki!
 * [LevelDB Modification](https://github.com/siddontang/ledisdb/wiki/leveldb-source-modification)
 * [Benchmark](https://github.com/siddontang/ledisdb/wiki/Benchmark)
 * [HTTP Interface](https://github.com/siddontang/ledisdb/wiki/HTTP-Interface)
+* [Differences from Redis](https://github.com/siddontang/ledisdb/wiki/Differences-from-Redis)
