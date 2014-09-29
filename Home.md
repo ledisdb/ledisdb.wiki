@@ -6,4 +6,5 @@ Welcome to the LedisDB wiki!
 * [Benchmark](https://github.com/siddontang/ledisdb/wiki/Benchmark)
 * [HTTP Interface](https://github.com/siddontang/ledisdb/wiki/HTTP-Interface)
 * [Differences from Redis](https://github.com/siddontang/ledisdb/wiki/Differences-from-Redis)
+* [Replication](https://github.com/siddontang/ledisdb/wiki/Replication)
 * [Docker](https://github.com/pressly/docker-ledisdb) (Thanks @pkieltyka)
