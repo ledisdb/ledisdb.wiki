@@ -73,3 +73,4 @@ If a slave first syncs from a master A, then uses `slaveof` to sync from master 
 + Replication can not store log less than current LastLogID.
 + Circular replication is not supported.
 + Master and slave must set `use_replication` to true to support replication.
+
