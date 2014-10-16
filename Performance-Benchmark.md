@@ -224,4 +224,4 @@ I/O:
 
 1. The write performance of LedisDB-leveldb is faster than LedisDB-rocksdb.
 2. The read performance of LedisDB-leveldb is faster than LedisDB-rocksdb, but LedisDB-rocksdb’s seems more smoothly.
-3. Both the performance of the above two DBs are acceptable for our pruduction.  
+3. Both the performance of the above two DBs are acceptable for our production.  
