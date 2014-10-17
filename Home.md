@@ -2,6 +2,7 @@ Welcome to the LedisDB wiki!
 
 * [Introduction-PPT](http://siddontang.com/ledisdb-introduction/)
 * [Commands](https://github.com/siddontang/ledisdb/wiki/Commands)
+* [Clients](https://github.com/siddontang/ledisdb/wiki/Clients)
 * [LevelDB Modification](https://github.com/siddontang/ledisdb/wiki/leveldb-source-modification)
 * [Benchmark](https://github.com/siddontang/ledisdb/wiki/Benchmark)
 * [HTTP Interface](https://github.com/siddontang/ledisdb/wiki/HTTP-Interface)
