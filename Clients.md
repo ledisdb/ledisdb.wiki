@@ -4,6 +4,6 @@ If you write a LedisDB client, please tell me and I will add it here.
 
 ## Clients
 
-- Ledis-NodeJS: https://github.com/wenyekui/ledis_nodejs
-- Ledis-Python: https://github.com/holys/ledis-py
-- Ledis-Openresty: https://github.com/holys/ledis-openresty
+- NodeJS: https://github.com/wenyekui/ledis_nodejs
+- Python: https://github.com/holys/ledis-py
+- Openresty: https://github.com/holys/ledis-openresty
