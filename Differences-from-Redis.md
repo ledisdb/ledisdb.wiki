@@ -1,3 +1,4 @@
+
 LedisDB is not Redis, so you can not use some Redis clients for LedisDB directly. 
 But LedisDB uses Redis protocol for communication and many APIs are same as Redis, 
 so you can easily write your own LedisDB client based on a Redis one.
@@ -46,14 +47,14 @@ Transaction API:
 
 ## Scan
 
-LedisDB supplies `xscan`, etc, to fetch data iteratively.
+LedisDB supplies `xscan`, `xrevscan`, etc, to fetch data iteratively and reverse iteratively.
 
-+ KV:     `xscan`
-+ Hash:   `hxscan`
-+ List:   `lxscan`
-+ Set:    `sxscan` 
-+ Zset:   `zxscan`
-+ Bitmap: `bxscan`
++ KV:     `xscan`, `xrevscan`
++ Hash:   `hxscan`, `hxrevscan`
++ List:   `lxscan`, `lxrevscan`
++ Set:    `sxscan` , `sxrevscan`
++ Zset:   `zxscan`, `zxrevscan`
++ Bitmap: `bxscan`, `bxrevscan`
 
 
 Of course, LedisDB has not implemented all APIs in Redis, you can see full commands in commands.json, commands.doc or [wiki](https://github.com/siddontang/ledisdb/wiki/Commands).
