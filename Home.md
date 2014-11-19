@@ -9,3 +9,4 @@ Welcome to the LedisDB wiki!
 * [Differences from Redis](https://github.com/siddontang/ledisdb/wiki/Differences-from-Redis)
 * [Replication](https://github.com/siddontang/ledisdb/wiki/Replication)
 * [Docker](https://github.com/pressly/docker-ledisdb) (Thanks @pkieltyka)
+* [Thanks](https://github.com/siddontang/ledisdb/wiki/Thanks)
