@@ -9,5 +9,6 @@ Welcome to the LedisDB wiki!
 * [Replication](https://github.com/siddontang/ledisdb/wiki/Replication)
 * [Benchmark](https://github.com/siddontang/ledisdb/wiki/Benchmark)
 * [RocksDB Benchmark](https://github.com/siddontang/ledisdb/wiki/rocksdb-benchmark)
+* [Cluster with xcodis](https://github.com/siddontang/xcodis)
 * [Docker](https://github.com/pressly/docker-ledisdb) (Thanks @pkieltyka)
 * [Thanks](https://github.com/siddontang/ledisdb/wiki/Thanks)
