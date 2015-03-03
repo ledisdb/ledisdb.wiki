@@ -1,8 +1,15 @@
+## Summary
+
+Ledisdb use redis protocol called RESP(REdis Serialization Protocol), [here](http://redis.io/topics/protocol).
+
+Ledisdb all commands return RESP format and it will use `int64` instead of  `RESP integer`, `string` instead of `RESP simple string`, `bulk string` instead of `RESP bulk string`, and `array` instead of `RESP arrays` below.
+
+Most of the Ledisdb's commands are the same as Redis's, you can see the redis commands document for detailed information too.
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-- [Summary](#summary)
 - [KV](#kv)
   - [DECR key](#decr-key)
   - [DECRBY key decrement](#decrby-key-decrement)
@@ -145,14 +152,6 @@
   - [SCRIPT FLUSH](#script-flush)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-## Summary
-
-Ledisdb use redis protocol called RESP(REdis Serialization Protocol), [here](http://redis.io/topics/protocol).
-
-Ledisdb all commands return RESP format and it will use `int64` instead of  `RESP integer`, `string` instead of `RESP simple string`, `bulk string` instead of `RESP bulk string`, and `array` instead of `RESP arrays` below.
-
-Most of the Ledisdb's commands are the same as Redis's, you can see the redis commands document for detailed information too.
 
 ## KV 
 
