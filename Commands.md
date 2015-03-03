@@ -1,8 +1,10 @@
 ## Summary
 
-ledisdb use redis protocol called RESP(REdis Serialization Protocol), [here](http://redis.io/topics/protocol).
+Ledisdb use redis protocol called RESP(REdis Serialization Protocol), [here](http://redis.io/topics/protocol).
 
-ledisdb all commands return RESP format and it will use `int64` instead of  `RESP integer`, `string` instead of `RESP simple string`, `bulk string` instead of `RESP bulk string`, and `array` instead of `RESP arrays` below.
+Ledisdb all commands return RESP format and it will use `int64` instead of  `RESP integer`, `string` instead of `RESP simple string`, `bulk string` instead of `RESP bulk string`, and `array` instead of `RESP arrays` below.
+
+Most of the Ledisdb's commands are the same as Redis's, you can see the redis commands document for detailed information too.
 
 Table of Contents
 =================
@@ -28,6 +30,15 @@ Table of Contents
 	- [TTL key](#ttl-key)
 	- [PERSIST key](#persist-key)
 	- [DUMP key](#dump-key)
+	- [APPEND key value](#append-key-value)
+	- [GETRANGE key start end](#getrange-key-start-end)
+	- [SETRANGE key offset value](#setrange-key-offset-value)
+	- [STRLEN key](#strlen-key)
+	- [BITCOUNT key [start] [end]](#bitcount-key-start-end)
+	- [BITOP operation destkey key [key ...]](#bitop-operation-destkey-key-key-)
+	- [BITPOS key bit [start] [end]](#bitpos-key-bit-start-end)
+	- [GETBIT key offset](#getbit-key-offset)
+	- [SETBIT key offset value](#setbit-key-offset-value)
 - [Hash](#hash)
 	- [HDEL key field [field ...]](#hdel-key-field-field-)
 	- [HEXISTS key field](#hexists-key-field)
@@ -112,17 +123,6 @@ Table of Contents
 	- [ZREMRANGEBYLEX key min max](#zremrangebylex-key-min-max)
 	- [ZLEXCOUNT key min max](#zlexcount-key-min-max)
 	- [ZDUMP key](#zdump-key)
-- [Bitmap](#bitmap)
-	- [BGET key](#bget-key)
-	- [BGETBIT key offset](#bgetbit-key-offset)
-	- [BSETBIT key offset value](#bsetbit-key-offset-value)
-	- [BMSETBIT key offset value[offset value ...]](#bmsetbit-key-offset-value-offset-value-)
-	- [BOPT operation destkey key [key ...]](#bopt-operation-destkey-key-key-)
-	- [BCOUNT key [start, end]](#bcount-key-start-end)
-	- [BEXPIRE key seconds](#bexpire-key-seconds)
-	- [BEXPIREAT key timestamp](#bexpireat-key-timestamp)
-	- [BTTL key](#bttl-key)
-	- [BPERSIST key](#bpersist-key)
 - [Scan](#scan)
 	- [XSCAN type cursor [MATCH match] [COUNT count]](#xscan-type-cursor-match-match-count-count)
 	- [XHSCAN key cursor [MATCH match] [COUNT count]](#xhscan-key-cursor-match-match-count-count)
@@ -523,6 +523,25 @@ OK
 ledis>DUMP mykey
 "\x00\xc0\n\x06\x00\xf8r?\xc5\xfb\xfb_("
 ```
+
+### APPEND key value
+
+### GETRANGE key start end
+
+### SETRANGE key offset value
+
+### STRLEN key
+
+### BITCOUNT key [start] [end]
+
+### BITOP operation destkey key [key ...]
+
+### BITPOS key bit [start] [end]
+
+### GETBIT key offset
+
+### SETBIT key offset value
+
 
 ## Hash
 
@@ -2331,164 +2350,6 @@ ledis> ZLEXCOUNT myzset - [c
 ### ZDUMP key
 
 See [DUMP](#dump-key) for more information.
-
-## Bitmap
-
-### BGET key
-
-Returns the whole binary data stored at `key`.
-
-**Return value**
-
-bulk: the raw value of key, or nil when key does not exist.
-
-**Examples**
-
-```
-ledis> BMSETBIT flag 0 1 5 1 6 1
-(integer) 3
-ledis> BGET flag
-a
-```
-
-
-### BGETBIT key offset
-
-Returns the bit value at `offset` in the string value stored at `key`.
-When *offset* beyond the data length, ot the target data is not exist, the bit value will be 0 always.
-
-**Return value**
-
-int64 : the bit value stored at offset.
-
-**Examples**
-
-```
-ledis> BSETBIT flag 1024 1
-(integer) 0
-ledis> BGETBIT flag 0
-(integer) 0
-ledis> BGETBIT flag 1024
-(integer) 1
-ledis> BGETBIT flag 65535
-(integer) 0
-```
-
-
-### BSETBIT key offset value
-
-Sets or clear the bit at `offset` in the binary data sotred at `key`.
-The bit is either set or cleared depending on `value`, which can be either `0` or `1`.
-The *offset* argument is required to be qual to 0, and smaller than
-2^23 (this means bitmap limits to 8MB).
-
-**Return value**
-
-int64 : the original bit value stored at offset.
-
-**Examples**
-
-```
-ledis> BSETBIT flag 0 1
-(integer) 0
-ledis> BSETBIT flag 0 0
-(integer) 1
-ledis> BGETBIT flag 0 99
-ERR invalid command param
-```
-
-### BMSETBIT key offset value [offset value ...]
-Sets the given *offset* to their respective values.
-
-**Return value**
-
-int64 : The number of input *offset*
-
-**Examples**
-
-```
-ledis> BMSETBIT flag 0 1 1 1 2 0 3 1
-(integer) 4
-ledis> BCOUNT flag
-(integer) 3
-```
-
-
-### BOPT operation destkey key [key ...]
-Perform a bitwise operation between multiple keys (containing string values) and store the result in the destination key.
-
-**Return value**
-
-Int64:
-The size of the string stored in the destination key, that is equal to the size of the longest input string.
-**Examples**
-
-```
-ledis> BMSETBIT a 0 1 2 1
-(integer) 2
-ledis> BMSETBIT b 1 1 
-(integer) 1
-ledis> BOPT AND res a b    
-(integer) 3
-ledis> BCOUNT res
-(integer) 0
-ledis> BOPT OR res2 a b
-(integer) 3
-ledis> BCOUNT res2
-(integer) 3
-ledis> BOPT XOR res3 a b
-(integer) 3
-ledis> BCOUNT res3
-(integer) 3
-```
-
-### BCOUNT key [start end]
-
-Count the number of set bits in a bitmap.
-
-**Return value**
-
-int64 : The number of bits set to 1.
-
-**Examples**
-
-```
-ledis> BMSETBIT flag 0 1 5 1 6 1
-(integer) 3
-ledis> BGET flag
-a
-ledis> BCOUNT flag
-(integer) 3
-ledis> BCOUNT flag 0 0s
-(integer) 1
-ledis> BCOUNT flag 0 4
-(integer) 1
-ledis> BCOUNT flag 0 5
-(integer) 2
-ledis> BCOUNT flag 5 6
-(integer) 2
-```
-
-
-### BEXPIRE key seconds
-
-(refer to [EXPIRE](#expire-key-seconds) api for other types)
-
-
-### BEXPIREAT key timestamp
-
-(refer to [EXPIREAT](#expireat-key-timestamp) api for other types)
-
-
-### BTTL key
-
-(refer to [TTL](#ttl-key) api for other types)
-
-
-### BPERSIST key
-
-(refer to [PERSIST](#persist-key) api for other types)
-
 
 ## Scan
 
