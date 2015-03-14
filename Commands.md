@@ -57,6 +57,7 @@ Most of the Ledisdb's commands are the same as Redis's, you can see the redis co
   - [HTTL key](#httl-key)
   - [HPERSIST key](#hpersist-key)
   - [HDUMP key](#hdump-key)
+  - [HKEYEXISTS key](#hkeyexists-key)
 - [List](#list)
   - [BLPOP key [key ...] timeout](#blpop-key-key--timeout)
   - [BRPOP key [key ...] timeout](#brpop-key-key--timeout)
@@ -74,6 +75,7 @@ Most of the Ledisdb's commands are the same as Redis's, you can see the redis co
   - [LTTL key](#lttl-key)
   - [LPERSIST key](#lpersist-key)
   - [LDUMP key](#ldump-key)
+  - [LKEYEXISTS key](#lkeyexists-key)
 - [Set](#set)
   - [SADD key member [member ...]](#sadd-key-member-member-)
   - [SCARD key](#scard-key)
@@ -93,6 +95,7 @@ Most of the Ledisdb's commands are the same as Redis's, you can see the redis co
   - [STTL key](#sttl-key)
   - [SPERSIST key](#spersist-key)
   - [SDUMP key](#sdump-key)
+  - [SKEYEXISTS key](#skeyexists-key)
 - [ZSet](#zset)
   - [ZADD key score member [score member ...]](#zadd-key-score-member-score-member-)
   - [ZCARD key](#zcard-key)
@@ -120,11 +123,16 @@ Most of the Ledisdb's commands are the same as Redis's, you can see the redis co
   - [ZREMRANGEBYLEX key min max](#zremrangebylex-key-min-max)
   - [ZLEXCOUNT key min max](#zlexcount-key-min-max)
   - [ZDUMP key](#zdump-key)
+  - [ZKEYEXISTS key](#zkeyexists-key)
 - [Scan](#scan)
-  - [XSCAN type cursor [MATCH match] [COUNT count]](#xscan-type-cursor-match-match-count-count)
-  - [XHSCAN key cursor [MATCH match] [COUNT count]](#xhscan-key-cursor-match-match-count-count)
-  - [XSSCAN key cursor [MATCH match] [COUNT count]](#xsscan-key-cursor-match-match-count-count)
-  - [XZSCAN key cursor [MATCH match] [COUNT count]](#xzscan-key-cursor-match-match-count-count)
+  - [XSCAN type cursor [MATCH match] [COUNT count] [ASC|DESC]](#xscan-type-cursor-match-match-count-count-asc|desc)
+  - [XHSCAN key cursor [MATCH match] [COUNT count] [ASC|DESC]](#xhscan-key-cursor-match-match-count-count-asc|desc)
+  - [XSSCAN key cursor [MATCH match] [COUNT count] [ASC|DESC]](#xsscan-key-cursor-match-match-count-count-asc|desc)
+  - [XZSCAN key cursor [MATCH match] [COUNT count] [ASC|DESC]](#xzscan-key-cursor-match-match-count-count-asc|desc)
+- [Sort](#sort)
+  - [XLSORT key [BY pattern] [LIMIT offset count] [GET pattern [GET pattern ...]] [ASC|DESC] [ALPHA] [STORE destination]](#xlsort-key-by-pattern-limit-offset-count-get-pattern-get-pattern--asc|desc-alpha-store-destination)
+  - [XSSORT key [BY pattern] [LIMIT offset count] [GET pattern [GET pattern ...]] [ASC|DESC] [ALPHA] [STORE destination]](#xssort-key-by-pattern-limit-offset-count-get-pattern-get-pattern--asc|desc-alpha-store-destination)
+  - [XZSORT key [BY pattern] [LIMIT offset count] [GET pattern [GET pattern ...]] [ASC|DESC] [ALPHA] [STORE destination]](#xzsort-key-by-pattern-limit-offset-count-get-pattern-get-pattern--asc|desc-alpha-store-destination)
 - [Replication](#replication)
   - [SLAVEOF host port [RESTART] [READONLY]](#slaveof-host-port-restart-readonly)
   - [FULLSYNC [NEW]](#fullsync-new)
@@ -140,10 +148,6 @@ Most of the Ledisdb's commands are the same as Redis's, you can see the redis co
   - [CONFIG REWRITE](#config-rewrite)
   - [RESTORE key ttl value](#restore-key-ttl-value)
   - [ROLE](#role)
-- [Transaction](#transaction)
-  - [BEGIN](#begin)
-  - [ROLLBACK](#rollback)
-  - [COMMIT](#commit)
 - [Script](#script)
   - [EVAL script numkeys key [key ...] arg [arg ...]](#eval-script-numkeys-key-key--arg-arg-)
   - [EVALSHA sha1 numkeys key [key ...] arg [arg ...]](#evalsha-sha1-numkeys-key-key--arg-arg-)
@@ -909,6 +913,10 @@ ledis> HPERSIST not_exists_key
 
 See [DUMP](#dump-key) for more information.
 
+### HKEYEXISTS key
+
+Check key exists for hash data, like [EXISTS key](#exists-key)
+
 ## List
 
 ### BLPOP key [key ...] timeout
@@ -1235,6 +1243,9 @@ ledis> LPERSIST b
 
 See [DUMP](#dump-key) for more information.
 
+### LKEYEXISTS key
+
+Check key exists for list data, like [EXISTS key](#exists-key)
 
 ## Set
 
@@ -1660,6 +1671,10 @@ ledis> STTL key
 ### SDUMP key
 
 See [DUMP](#dump-key) for more information.
+
+### SKEYEXISTS key
+
+Check key exists for set data, like [EXISTS key](#exists-key)
 
 ## ZSet
 
@@ -2350,9 +2365,13 @@ ledis> ZLEXCOUNT myzset - [c
 
 See [DUMP](#dump-key) for more information.
 
+### ZKEYEXISTS key
+
+Check key exists for zset data, like [EXISTS key](#exists-key)
+
 ## Scan
 
-### XSCAN type cursor [MATCH match] [COUNT count]
+### XSCAN type cursor [MATCH match] [COUNT count] [ASC|DESC]
 
 Iterate data type keys incrementally.
 
@@ -2360,6 +2379,7 @@ Type is "KV", "LIST", "HASH", "SET" or "ZSET".
 Cursor is the start for the current iteration.
 Match is the regexp for checking matched key.
 Count is the maximum retrieved elememts number, default is 10.
+DESC for reverse iterator.
 
 **Return value**
 
@@ -2391,20 +2411,33 @@ ledis>xscan "KV" "c" count 1
 2) []
 ```
 
-### XHSCAN key cursor [MATCH match] [COUNT count]
+### XHSCAN key cursor [MATCH match] [COUNT count] [ASC|DESC]
 
-Same like [XSCAN type cursor [MATCH match] [COUNT count]](#xscan-type-cursor-match-match-count-count), but return array of elements 
+Same like XSCAN, but return array of elements.
 contains two elements, a field and a value. 
 
-### XSSCAN key cursor [MATCH match] [COUNT count]
+### XSSCAN key cursor [MATCH match] [COUNT count] [ASC|DESC]
 
-Same like [XSCAN type cursor [MATCH match] [COUNT count]](#xscan-type-cursor-match-match-count-count)
+Same like XSCAN.
 
-### XZSCAN key cursor [MATCH match] [COUNT count]
+### XZSCAN key cursor [MATCH match] [COUNT count] [ASC|DESC]
 
-Same like [XSCAN type cursor [MATCH match] [COUNT count]](#xscan-type-cursor-match-match-count-count), but return array of elements 
+Same like XSCAN, but return array of elements.
 contains two elements, a member and its associated score. 
 
+## Sort
+
+### XLSORT key [BY pattern] [LIMIT offset count] [GET pattern [GET pattern ...]] [ASC|DESC] [ALPHA] [STORE destination]
+
+Returns or stores the elements contained in the list at key.
+
+### XSSORT key [BY pattern] [LIMIT offset count] [GET pattern [GET pattern ...]] [ASC|DESC] [ALPHA] [STORE destination]
+
+Returns or stores the elements contained in the set at key.
+
+### XZSORT key [BY pattern] [LIMIT offset count] [GET pattern [GET pattern ...]] [ASC|DESC] [ALPHA] [STORE destination]
+
+Returns or stores the elements contained in the zset at key.
 
 ## Replication
 
@@ -2574,70 +2607,6 @@ Slave output:
 3. The slave port
 4. The slave replication state, includes connect, connecting, sync and connected.
 5. The slave current replication binlog id.
-
-## Transaction
-
-### BEGIN
-
-Marks the start of a transaction block. Subsequent commands will be in a transaction context util using COMMIT or ROLLBACK.
-
-You must known that `BEGIN` will block any other write operators before you `COMMIT` or `ROLLBACK`. Don't use long-time transaction.
-
-**Return value**
-
-Returns `OK` if the backend store engine in use supports transaction, otherwise, returns `Err`. 
-
-**Examples**
-```
-ledis> BEGIN
-OK
-ledis> SET HELLO WORLD
-OK
-ledis> COMMIT
-OK
-```
-
-### ROLLBACK
-
-Discards all the changes of previously commands in a transaction and restores the connection state to normal.
-
-**Return value**
-Returns `OK` if in a transaction context, otherwise, `Err`
-
-**Examples**
-```
-ledis> BEGIN
-OK
-ledis> SET HELLO WORLD
-OK
-ledis> GET HELLO
-"WORLD"
-ledis> ROLLBACK
-OK
-ledis> GET HELLO
-(nil)
-```
-
-### COMMIT
-
-Persists the changes of all the commands in a transaction and restores the connection state to normal.
-
-**Return value**
-Returns `OK` if in a transaction context, otherwise, `Err`
-
-**Examples**
-```
-ledis> BEGIN
-OK
-ledis> SET HELLO WORLD
-OK
-ledis> GET HELLO
-"WORLD"
-ledis> COMMIT
-OK
-ledis> GET HELLO
-"WORLD"
-```
 
 ## Script
 
