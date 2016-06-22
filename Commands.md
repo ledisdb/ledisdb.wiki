@@ -1036,7 +1036,9 @@ ledis> LRANGE a -3 2
 2) "two"
 3) "three"
 ledis> LRANGE a 0 -1
-(empty list or set)
+1) "one"
+2) "two"
+3) "three"
 ```
 
 ### LPUSH key value [value ...]
