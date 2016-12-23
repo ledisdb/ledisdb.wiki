@@ -10,5 +10,5 @@ Welcome to the LedisDB wiki!
 * [Benchmark](https://github.com/siddontang/ledisdb/wiki/Benchmark)
 * [RocksDB Benchmark](https://github.com/siddontang/ledisdb/wiki/rocksdb-benchmark)
 * [Cluster with xcodis](https://github.com/siddontang/xcodis)
-* [Docker](https://github.com/pressly/docker-ledisdb) (Thanks @pkieltyka)
+* [Docker (LedisDB with LUA and RocksDB with all compression libraries)](https://hub.docker.com/r/expert/ledisdb/)
 * [Thanks](https://github.com/siddontang/ledisdb/wiki/Thanks)
