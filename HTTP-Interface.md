@@ -1,6 +1,7 @@
 
 LedisDB provides http interfaces for most commands.
-####Request
+
+#### Request
 The proper url format is
 
     http://host:port[/db]/cmd/arg1/arg2/.../argN[?type=type]
@@ -8,7 +9,7 @@ The proper url format is
 `db` and `type` are optional. `db` stands for ledis db index, ranges from 0 to 15, its default value is 0. `type` is a custom content type, can be **json**, **bson** or **msgpack**,  json is default.
 
 
-####Response
+#### Response
 
 The response format is
     
@@ -20,8 +21,8 @@ or
 
 `return_value` stands for the output of `cmd`, it can be a number, a string, a list, or a hash. If the return value  is just a descriptive message, the second format will be taken, and `success`, a boolean value,  indicates whether it is successful. 
 
-####Example
-#####Curl
+#### Example
+##### Curl
 
     curl http://127.0.0.1:11181/SET/hello/world
     → {"SET":[true,"OK"]}
@@ -29,7 +30,7 @@ or
     curl http://127.0.0.1:11181/0/GET/hello?type=json
     → {"GET":"world"}
 
-#####Python
+##### Python
 Requires [msgpack-python](https://pypi.python.org/pypi/msgpack-python) and [requests](https://pypi.python.org/pypi/requests/)    
     
     >>> import requests
