@@ -1,6 +1,6 @@
 Welcome to the LedisDB wiki!
 
-* [Introduction-PPT](http://siddontang.com/introduction-to-ledisdb/)
+* [Introduction-PPT](https://github.com/siddontang/blog/blob/master/before-2016/ppt/build%20up%20a%20ha%20distributed%20kv%20store.pdf)
 * [Commands](https://github.com/siddontang/ledisdb/wiki/Commands)
 * [Clients](https://github.com/siddontang/ledisdb/wiki/Clients)
 * [LevelDB Modification](https://github.com/siddontang/ledisdb/wiki/leveldb-source-modification)
