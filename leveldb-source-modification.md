@@ -1,4 +1,4 @@
-LesidDB use the modified LevelDB, changes below:
+LedisDB use the modified LevelDB, changes below:
 
 ```
 + db/dbformat.h
